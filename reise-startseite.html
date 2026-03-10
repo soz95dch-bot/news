@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reise-Startseite</title>
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #e7e5e4;
+      --soft: #f5f5f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+    .lead {
+      max-width: 900px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+    }
+    .top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .eyebrow {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+    }
+    .pick-title {
+      font-size: 1.8rem;
+      margin: 8px 0 10px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .chip {
+      background: var(--soft);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--text);
+      color: white;
+      padding: 11px 16px;
+      border-radius: 16px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .site {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .site:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .site h3 {
+      margin: 6px 0 14px;
+      font-size: 1.25rem;
+    }
+    .site .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: start;
+    }
+    .site .open {
+      margin-top: 14px;
+      font-weight: 600;
+    }
+    .fit {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .footer {
+      margin-top: 22px;
+    }
+    p { margin: 0; }
+    @media (max-width: 920px) {
+      .top, .grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .top, .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 24px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Reise-Startseite</div>
+    <h1>Surfen für Reiseköpfe, nicht für Pauschalprospektleser</h1>
+    <p class="lead">
+      Zehn Seiten für die Art von Reisen, die dich interessieren: Roadtrips mit Logik, kleine Orte mit Charakter,
+      gute Karten, brauchbare Flugnetze, Wetter mit Folgen und Stopps, die nach etwas aussehen.
+    </p>
+
+    <div class="top">
+      <div class="card">
+        <div class="eyebrow">Heute lieber das hier</div>
+        <h2 class="pick-title" id="pick-name">Reise-Fundstück</h2>
+        <p id="pick-why"></p>
+        <p class="fit" id="pick-fit"></p>
+        <div class="chips">
+          <span class="chip" id="pick-category"></span>
+          <span class="chip" id="pick-mood"></span>
+        </div>
+        <a class="button" id="pick-link" href="#" target="_blank" rel="noreferrer">Jetzt öffnen</a>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Benutzungsregel</div>
+        <p style="margin-top:10px; color: var(--muted);">
+          Nicht zehn Tabs gleichzeitig. Erst Route, dann Lage, dann Wetter, dann Unterkunft.
+          Sonst baut man sich versehentlich ein Excel-Sheet mit Fernweh.
+        </p>
+        <div style="margin-top:16px; background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 16px; color: var(--muted);">
+          Gute Reiseplanung ist hier keine Romantikveranstaltung, sondern angewandtes Systemdenken mit Aussicht.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="sites"></div>
+
+    <div class="card footer">
+      <h2 style="margin:0 0 10px; font-size:1.25rem;">Das kleine Reiseprotokoll gegen Verzettelung</h2>
+      <p style="color: var(--muted);">
+        Erst die grobe Route. Dann die problematischen Abschnitte. Dann Wetter und Fahrzeiten. Dann Schlaforte.
+        Sehenswürdigkeiten zuletzt. Sonst plant man sich emotional zuerst in einen Ort hinein und merkt später,
+        dass er drei Busladungen, zwei Kreuzfahrtschiffe und 90 Minuten Umweg bedeutet.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const sites = [
+      {
+        name: "Atlas Obscura",
+        url: "https://www.atlasobscura.com/",
+        category: "Entdecken",
+        why: "Für Orte, auf die normale Reiseführer entweder nicht kommen oder zu spät kommen.",
+        mood: "Ich will etwas Unerwartetes",
+        fit: "Perfekt für kleine, sinnvolle Stopps statt touristischer Pflichtübungen."
+      },
+      {
+        name: "Rome2Rio",
+        url: "https://www.rome2rio.com/",
+        category: "Logistik",
+        why: "Um Verbindungen, Übergänge und Alternativen schnell zu prüfen, ohne zehn Tabs zu verheizen.",
+        mood: "Ich will Wege sehen",
+        fit: "Passt zu Reisen als System aus Routen, Umstiegen und Optionen."
+      },
+      {
+        name: "Wikivoyage",
+        url: "https://www.wikivoyage.org/",
+        category: "Überblick",
+        why: "Erstaunlich nüchtern, oft besser strukturiert als viele überladene Reiseblogs.",
+        mood: "Ich will schnell Substanz",
+        fit: "Gut, wenn man erst einmal die Landkarte im Kopf sortieren will, bevor es tiefer wird."
+      },
+      {
+        name: "Roadtrippers",
+        url: "https://roadtrippers.com/",
+        category: "Roadtrip",
+        why: "Für Streckenideen, Zwischenstopps und das gute Gefühl, dass ein Fahrtag kein verlorener Tag sein muss.",
+        mood: "Ich will Route statt Ziel",
+        fit: "Sehr nah an Norwegen-, USA- und langen Autoreise-Überlegungen."
+      },
+      {
+        name: "Google Maps",
+        url: "https://maps.google.com/",
+        category: "Karten",
+        why: "Nicht originell, aber brutal nützlich. Satellit, Bewertungen, Entfernungen, Topografie im Alltagstempo.",
+        mood: "Ich will die Lage prüfen",
+        fit: "Das Werkzeug für den Realitätstest gegen Reisephantasie."
+      },
+      {
+        name: "Windy",
+        url: "https://www.windy.com/",
+        category: "Wetter",
+        why: "Wetter, Wind, Wolken, Fronten. Für Fahrten, Wanderungen und alle Orte, die nicht nett sind, wenn man sie falsch timt.",
+        mood: "Ich will Risiken sehen",
+        fit: "Besonders nützlich für Norwegen, Patagonien, Atacama und andere launische Landschaften."
+      },
+      {
+        name: "FlightConnections",
+        url: "https://www.flightconnections.com/",
+        category: "Flüge",
+        why: "Zeigt Flugnetze viel klarer als Airline-Seiten. Gut für Routenlogik statt Angebotsnebel.",
+        mood: "Ich will das Netz verstehen",
+        fit: "Ideal, wenn man Flugpläne nicht nur bucht, sondern durchdringen will."
+      },
+      {
+        name: "AeroLOPA",
+        url: "https://www.aerolopa.com/",
+        category: "Flüge",
+        why: "Klare Sitzpläne vieler Airlines. Kein Glamour, aber solide für nüchterne Sitzwahl.",
+        mood: "Ich will den richtigen Platz",
+        fit: "Für Leute, die ungern zufällig am falschen Fenster enden."
+      },
+      {
+        name: "Booking.com Kartenansicht",
+        url: "https://www.booking.com/",
+        category: "Unterkünfte",
+        why: "Weniger wegen des Portals selbst, mehr wegen der Kartenlogik und der schnellen Einordnung von Lagen.",
+        mood: "Ich will klug übernachten",
+        fit: "Hilft, Touristenachsen von brauchbaren Nebenlagen zu trennen."
+      },
+      {
+        name: "AllTrails",
+        url: "https://www.alltrails.com/",
+        category: "Outdoor",
+        why: "Für Wanderungen, kurze Trails, Höhenprofile und die Frage, ob ein Aussichtspunkt wirklich nur kurz hoch ist.",
+        mood: "Ich will raus",
+        fit: "Sinnvoll für Pilgerwege, Fjordränder, Nationalparks und spontane Geheinheiten unterwegs."
+      }
+    ];
+
+    const pick = sites[Math.floor(Math.random() * sites.length)];
+    document.getElementById("pick-name").textContent = pick.name;
+    document.getElementById("pick-why").textContent = pick.why;
+    document.getElementById("pick-fit").textContent = pick.fit;
+    document.getElementById("pick-category").textContent = pick.category;
+    document.getElementById("pick-mood").textContent = pick.mood;
+    document.getElementById("pick-link").href = pick.url;
+
+    const grid = document.getElementById("sites");
+    sites.forEach(site => {
+      const a = document.createElement("a");
+      a.className = "card site";
+      a.href = site.url;
+      a.target = "_blank";
+      a.rel = "noreferrer";
+      a.innerHTML = `
+        <div class="meta">
+          <div>
+            <div class="eyebrow" style="text-transform:none; letter-spacing:0;">${site.category}</div>
+            <h3>${site.name}</h3>
+          </div>
+          <div class="chip">${site.mood}</div>
+        </div>
+        <p style="color: var(--muted);">${site.why}</p>
+        <p class="fit">${site.fit}</p>
+        <div class="open">Seite öffnen</div>
+      `;
+      grid.appendChild(a);
+    });
+  </script>
+</body>
+</html>
