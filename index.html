@@ -1,147 +1,282 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<title>Weltreise Dashboard</title>
-
-<style>
-
-body{
-font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;
-background:#f7f7f7;
-margin:40px;
-color:#111;
-}
-
-h1{
-font-size:34px;
-margin-bottom:10px;
-}
-
-p{
-color:#555;
-max-width:900px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
-gap:18px;
-margin-top:30px;
-}
-
-.card{
-background:white;
-padding:20px;
-border-radius:14px;
-box-shadow:0 3px 8px rgba(0,0,0,0.05);
-transition:transform .15s;
-text-decoration:none;
-color:#111;
-}
-
-.card:hover{
-transform:translateY(-3px);
-}
-
-.category{
-font-size:12px;
-color:#777;
-text-transform:uppercase;
-letter-spacing:.05em;
-}
-
-.title{
-font-size:20px;
-margin:6px 0 10px 0;
-}
-
-.desc{
-font-size:14px;
-color:#555;
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anti-News-Startseite</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --soft: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+    .lead {
+      max-width: 860px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+    }
+    .top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .eyebrow {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+    }
+    .pick-title {
+      font-size: 1.8rem;
+      margin: 8px 0 10px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .chip {
+      background: var(--soft);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--text);
+      color: white;
+      padding: 11px 16px;
+      border-radius: 16px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .site {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .site:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .site h3 {
+      margin: 6px 0 14px;
+      font-size: 1.25rem;
+    }
+    .site .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: start;
+    }
+    .site .open {
+      margin-top: 14px;
+      font-weight: 600;
+    }
+    .footer {
+      margin-top: 22px;
+    }
+    p { margin: 0; }
+    @media (max-width: 920px) {
+      .top, .grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .top, .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 24px 16px 40px; }
+    }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <div class="badge">Anti-News-Startseite</div>
+    <h1>Surfen ohne Nachrichtenvergiftung</h1>
+    <p class="lead">
+      Zehn Seiten für Momente, in denen du schnell etwas im Internet anschauen willst, aber nicht wieder
+      im Politik-, Krisen- oder Finanzkarussell enden möchtest.
+    </p>
 
-<h1>Weltreise – Planungsstartseite</h1>
+    <div class="top">
+      <div class="card">
+        <div class="eyebrow">Sofort-Klick</div>
+        <h2 class="pick-title" id="pick-name">Heute statt News</h2>
+        <p id="pick-why"></p>
+        <div class="chips">
+          <span class="chip" id="pick-category"></span>
+          <span class="chip" id="pick-mood"></span>
+        </div>
+        <a class="button" id="pick-link" href="#" target="_blank" rel="noreferrer">Jetzt öffnen</a>
+      </div>
 
-<p>
-Werkzeuge für eine längere Reise: Flugnetz, Visa-Informationen, Basen zum Leben,
-Routenlogik, Wetter und ungewöhnliche Orte.
-</p>
+      <div class="card">
+        <div class="eyebrow">Benutzungsregel</div>
+        <p style="margin-top:10px; color: var(--muted);">
+          Keine News-Startseiten. Keine Finanzfeeds. Ein Klick hier, zehn Minuten lesen, dann wieder raus.
+        </p>
+        <div style="margin-top:16px; background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 16px; color: var(--muted);">
+          Für Politik reicht eine gebündelte Wochenanalyse. Für Geld reicht bei dir faktisch der Jahrescheck.
+        </div>
+      </div>
+    </div>
 
-<div class="grid">
+    <div class="grid" id="sites"></div>
 
-<a class="card" href="https://www.google.com/travel/flights" target="_blank">
-<div class="category">Flüge</div>
-<div class="title">Google Flights</div>
-<div class="desc">Flexible Datumsanalyse und Preisgefühl für globale Routen.</div>
-</a>
+    <div class="card footer">
+      <h2 style="margin:0 0 10px; font-size:1.25rem;">Das kleine Protokoll gegen Langeweile</h2>
+      <p style="color: var(--muted);">
+        Öffne genau eine Seite. Lies genau einen Artikel, eine Grafik oder eine Karte. Dann Tab schließen.
+        Der Trick ist nicht Askese, sondern Reibung: weniger Versehen, weniger Spiegel-Loop, mehr brauchbarer Input.
+      </p>
+    </div>
+  </div>
 
-<a class="card" href="https://www.flightconnections.com" target="_blank">
-<div class="category">Flugnetz</div>
-<div class="title">FlightConnections</div>
-<div class="desc">Zeigt Nonstop-Verbindungen und Airline-Hubs weltweit.</div>
-</a>
+  <script>
+    const sites = [
+      {
+        name: "Our World in Data",
+        url: "https://ourworldindata.org/",
+        category: "Daten",
+        why: "Globale Trends statt Tageslärm. Ideal für Demografie, Energie, Gesundheit und Sozialwissenschaften.",
+        mood: "Ich will Struktur sehen"
+      },
+      {
+        name: "Gapminder",
+        url: "https://www.gapminder.org/",
+        category: "Daten",
+        why: "Faktenbasierter Blick auf die Welt. Gut gegen Katastrophen- und Verfallsillusionen.",
+        mood: "Ich will mein Weltbild kalibrieren"
+      },
+      {
+        name: "Aeon",
+        url: "https://aeon.co/",
+        category: "Essay",
+        why: "Lange, kluge Texte zu Philosophie, Gesellschaft und Ideen. Mehr Denkfutter, weniger Adrenalin.",
+        mood: "Ich will etwas Kluges lesen"
+      },
+      {
+        name: "Works in Progress",
+        url: "https://worksinprogress.co/",
+        category: "Zukunft",
+        why: "Technik, Städte, Wachstum, Energie, Forschung. Eher Aufbau als Untergang.",
+        mood: "Ich will Fortschritt statt Alarm"
+      },
+      {
+        name: "JSTOR Daily",
+        url: "https://daily.jstor.org/",
+        category: "Kontext",
+        why: "Aktuelle Themen mit wissenschaftlichem Unterbau. Gut für den Lehrer-Modus ohne News-Ticker.",
+        mood: "Ich will Hintergrund statt Schlagzeile"
+      },
+      {
+        name: "The Pudding",
+        url: "https://pudding.cool/",
+        category: "Visualisierung",
+        why: "Interaktive Datenstories. Das Internet in seiner seltenen Form: verspielt und intelligent zugleich.",
+        mood: "Ich will was Cooles anklicken"
+      },
+      {
+        name: "Nautilus",
+        url: "https://nautil.us/",
+        category: "Wissenschaft",
+        why: "Wissenschaft als Erzählung, nicht als Pressemitteilung. Sehr gut bei Langeweile mit Resthirn.",
+        mood: "Ich will staunen"
+      },
+      {
+        name: "Brilliant Maps",
+        url: "https://brilliantmaps.com/",
+        category: "Karten",
+        why: "Geografie, Geschichte, Kurioses. Schnell konsumierbar, aber meist mit echtem Erkenntnisgewinn.",
+        mood: "Ich will Karten und Muster"
+      },
+      {
+        name: "The Economist",
+        url: "https://www.economist.com/",
+        category: "Wochenanalyse",
+        why: "Für den gebündelten politischen Überblick einmal pro Woche. Nicht als tägliche Einstiegsdroge verwenden.",
+        mood: "Ich will Weltlage kompakt"
+      },
+      {
+        name: "Dollar Street",
+        url: "https://www.gapminder.org/dollar-street",
+        category: "Weltbilder",
+        why: "Fotos als Daten. Zeigt, wie Menschen weltweit tatsächlich leben, jenseits von Klischees und Politiktheater.",
+        mood: "Ich will die Welt konkret sehen"
+      }
+    ];
 
-<a class="card" href="https://www.rome2rio.com" target="_blank">
-<div class="category">Transport</div>
-<div class="title">Rome2Rio</div>
-<div class="desc">Verbindungen zwischen Flug, Bus, Bahn und Fähren.</div>
-</a>
+    const pick = sites[Math.floor(Math.random() * sites.length)];
+    document.getElementById("pick-name").textContent = "Heute statt News: " + pick.name;
+    document.getElementById("pick-why").textContent = pick.why;
+    document.getElementById("pick-category").textContent = pick.category;
+    document.getElementById("pick-mood").textContent = pick.mood;
+    document.getElementById("pick-link").href = pick.url;
 
-<a class="card" href="https://www.iata.org/en/services/compliance/timatic/travel-documentation/" target="_blank">
-<div class="category">Visa</div>
-<div class="title">Timatic</div>
-<div class="desc">Offizielle Datenbank für Einreisebestimmungen.</div>
-</a>
-
-<a class="card" href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/reise-und-sicherheitshinweise" target="_blank">
-<div class="category">Sicherheit</div>
-<div class="title">Auswärtiges Amt</div>
-<div class="desc">Reisehinweise und Sicherheitslage weltweit.</div>
-</a>
-
-<a class="card" href="https://nomadlist.com" target="_blank">
-<div class="category">Leben unterwegs</div>
-<div class="title">Nomad List</div>
-<div class="desc">Vergleich von Städten nach Kosten, Klima und Lebensqualität.</div>
-</a>
-
-<a class="card" href="https://www.trustedhousesitters.com" target="_blank">
-<div class="category">Unterkunft</div>
-<div class="title">TrustedHousesitters</div>
-<div class="desc">Kostenlose Aufenthalte durch Housesitting.</div>
-</a>
-
-<a class="card" href="https://www.workaway.info" target="_blank">
-<div class="category">Langzeitreisen</div>
-<div class="title">Workaway</div>
-<div class="desc">Aufenthalte mit Mitarbeit bei lokalen Projekten.</div>
-</a>
-
-<a class="card" href="https://maps.google.com" target="_blank">
-<div class="category">Karten</div>
-<div class="title">Google Maps</div>
-<div class="desc">Topografie, Viertel, Entfernungen und Realitätstest.</div>
-</a>
-
-<a class="card" href="https://www.windy.com" target="_blank">
-<div class="category">Wetter</div>
-<div class="title">Windy</div>
-<div class="desc">Globale Wettermodelle für Reiseplanung.</div>
-</a>
-
-<a class="card" href="https://www.atlasobscura.com" target="_blank">
-<div class="category">Entdecken</div>
-<div class="title">Atlas Obscura</div>
-<div class="desc">Ungewöhnliche Orte jenseits der klassischen Reiseführer.</div>
-</a>
-
-</div>
-
+    const grid = document.getElementById("sites");
+    sites.forEach(site => {
+      const a = document.createElement("a");
+      a.className = "card site";
+      a.href = site.url;
+      a.target = "_blank";
+      a.rel = "noreferrer";
+      a.innerHTML = `
+        <div class="meta">
+          <div>
+            <div class="eyebrow" style="text-transform:none; letter-spacing:0;">${site.category}</div>
+            <h3>${site.name}</h3>
+          </div>
+          <div class="chip">${site.mood}</div>
+        </div>
+        <p style="color: var(--muted);">${site.why}</p>
+        <div class="open">Seite öffnen</div>
+      `;
+      grid.appendChild(a);
+    });
+  </script>
 </body>
 </html>
