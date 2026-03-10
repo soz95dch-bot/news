@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Weltreise Dashboard</title>
+
+<style>
+
+body{
+font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;
+background:#f7f7f7;
+margin:40px;
+color:#111;
+}
+
+h1{
+font-size:34px;
+margin-bottom:10px;
+}
+
+p{
+color:#555;
+max-width:900px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+gap:18px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:14px;
+box-shadow:0 3px 8px rgba(0,0,0,0.05);
+transition:transform .15s;
+text-decoration:none;
+color:#111;
+}
+
+.card:hover{
+transform:translateY(-3px);
+}
+
+.category{
+font-size:12px;
+color:#777;
+text-transform:uppercase;
+letter-spacing:.05em;
+}
+
+.title{
+font-size:20px;
+margin:6px 0 10px 0;
+}
+
+.desc{
+font-size:14px;
+color:#555;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Weltreise – Planungsstartseite</h1>
+
+<p>
+Werkzeuge für eine längere Reise: Flugnetz, Visa-Informationen, Basen zum Leben,
+Routenlogik, Wetter und ungewöhnliche Orte.
+</p>
+
+<div class="grid">
+
+<a class="card" href="https://www.google.com/travel/flights" target="_blank">
+<div class="category">Flüge</div>
+<div class="title">Google Flights</div>
+<div class="desc">Flexible Datumsanalyse und Preisgefühl für globale Routen.</div>
+</a>
+
+<a class="card" href="https://www.flightconnections.com" target="_blank">
+<div class="category">Flugnetz</div>
+<div class="title">FlightConnections</div>
+<div class="desc">Zeigt Nonstop-Verbindungen und Airline-Hubs weltweit.</div>
+</a>
+
+<a class="card" href="https://www.rome2rio.com" target="_blank">
+<div class="category">Transport</div>
+<div class="title">Rome2Rio</div>
+<div class="desc">Verbindungen zwischen Flug, Bus, Bahn und Fähren.</div>
+</a>
+
+<a class="card" href="https://www.iata.org/en/services/compliance/timatic/travel-documentation/" target="_blank">
+<div class="category">Visa</div>
+<div class="title">Timatic</div>
+<div class="desc">Offizielle Datenbank für Einreisebestimmungen.</div>
+</a>
+
+<a class="card" href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/reise-und-sicherheitshinweise" target="_blank">
+<div class="category">Sicherheit</div>
+<div class="title">Auswärtiges Amt</div>
+<div class="desc">Reisehinweise und Sicherheitslage weltweit.</div>
+</a>
+
+<a class="card" href="https://nomadlist.com" target="_blank">
+<div class="category">Leben unterwegs</div>
+<div class="title">Nomad List</div>
+<div class="desc">Vergleich von Städten nach Kosten, Klima und Lebensqualität.</div>
+</a>
+
+<a class="card" href="https://www.trustedhousesitters.com" target="_blank">
+<div class="category">Unterkunft</div>
+<div class="title">TrustedHousesitters</div>
+<div class="desc">Kostenlose Aufenthalte durch Housesitting.</div>
+</a>
+
+<a class="card" href="https://www.workaway.info" target="_blank">
+<div class="category">Langzeitreisen</div>
+<div class="title">Workaway</div>
+<div class="desc">Aufenthalte mit Mitarbeit bei lokalen Projekten.</div>
+</a>
+
+<a class="card" href="https://maps.google.com" target="_blank">
+<div class="category">Karten</div>
+<div class="title">Google Maps</div>
+<div class="desc">Topografie, Viertel, Entfernungen und Realitätstest.</div>
+</a>
+
+<a class="card" href="https://www.windy.com" target="_blank">
+<div class="category">Wetter</div>
+<div class="title">Windy</div>
+<div class="desc">Globale Wettermodelle für Reiseplanung.</div>
+</a>
+
+<a class="card" href="https://www.atlasobscura.com" target="_blank">
+<div class="category">Entdecken</div>
+<div class="title">Atlas Obscura</div>
+<div class="desc">Ungewöhnliche Orte jenseits der klassischen Reiseführer.</div>
+</a>
+
+</div>
+
+</body>
+</html>
